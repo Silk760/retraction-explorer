@@ -35,6 +35,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# data
-/data/
-*.db
+# data (keep compressed DB for deployment)
+/data/*.db
+/data/*.db-shm
+/data/*.db-wal
+/data/*.csv
+!/data/retraction-explorer.db.gz

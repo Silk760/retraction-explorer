@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/setup-db.mjs && next build",
+    "vercel-build": "node scripts/setup-db.mjs && next build",
     "start": "next start",
     "lint": "next lint",
     "db:init": "tsx scripts/init-db.ts",
