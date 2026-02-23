@@ -3,20 +3,13 @@ import path from 'path';
 import { existsSync } from 'fs';
 
 function resolveDbPath(): string {
-  // Explicit env var takes priority
   if (process.env.DATABASE_PATH) {
     return path.resolve(process.cwd(), process.env.DATABASE_PATH);
   }
-
-  // Standard location
   const standard = path.resolve(process.cwd(), 'data', 'retraction-explorer.db');
   if (existsSync(standard)) return standard;
-
-  // Vercel bundles files relative to .next/server
-  const vercelPath = path.resolve(process.cwd(), '..', 'data', 'retraction-explorer.db');
-  if (existsSync(vercelPath)) return vercelPath;
-
-  // Fallback
+  const alt = path.resolve(process.cwd(), '..', 'data', 'retraction-explorer.db');
+  if (existsSync(alt)) return alt;
   return standard;
 }
 

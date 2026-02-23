@@ -1,0 +1,18 @@
+# Exclude uncompressed DB and raw data
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.csv
+
+# Keep data/retraction-explorer.db.gz (46MB, needed for build)
+
+# Scripts only needed locally
+scripts/audit-*.js
+scripts/find-*.js
+scripts/fix-*.js
+scripts/check-*.js
+scripts/deep-*.js
+
+# Dev files
+.eslintrc.json
+email-draft.md
